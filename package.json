@@ -1,0 +1,22 @@
+{
+  "name": "inventory-tracker",
+  "version": "0.1.0",
+  "description": "Track items, their suppliers and stock levels. Stock changes only through stock-in, stock-out and count adjustments, each recorded in an append-only movement history. Reports show what is low on stock and what the stock is worth.",
+  "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "start": "node --disable-warning=ExperimentalWarning dist/index.js",
+    "test": "npm run build && node --disable-warning=ExperimentalWarning --test tests/api.test.js"
+  },
+  "engines": {
+    "node": ">=22.13"
+  },
+  "dependencies": {
+    "express": "^4.21.2"
+  },
+  "devDependencies": {
+    "@types/express": "^4.17.21",
+    "@types/node": "^24.0.0",
+    "typescript": "^6.0.0"
+  }
+}

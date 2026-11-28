@@ -1,0 +1,135 @@
+{
+  "recipe": "inventory",
+  "keywords": [
+    "inventory",
+    "stock",
+    "warehouse",
+    "stockroom"
+  ],
+  "title": "Inventory Tracker",
+  "description": "Track items, their suppliers and stock levels. Stock changes only through stock-in, stock-out and count adjustments, each recorded in an append-only movement history. Reports show what is low on stock and what the stock is worth.",
+  "entities": [
+    {
+      "name": "supplier",
+      "plural": "suppliers",
+      "label": "Supplier",
+      "fields": [
+        {
+          "name": "name",
+          "type": "string",
+          "required": true,
+          "unique": true
+        },
+        {
+          "name": "email",
+          "type": "string"
+        },
+        {
+          "name": "phone",
+          "type": "string"
+        }
+      ]
+    },
+    {
+      "name": "item",
+      "plural": "items",
+      "label": "Item",
+      "fields": [
+        {
+          "name": "sku",
+          "type": "string",
+          "required": true,
+          "unique": true
+        },
+        {
+          "name": "name",
+          "type": "string",
+          "required": true
+        },
+        {
+          "name": "unit",
+          "type": "string",
+          "default": "each"
+        },
+        {
+          "name": "unitCost",
+          "type": "decimal",
+          "min": 0,
+          "default": 0
+        },
+        {
+          "name": "reorderLevel",
+          "type": "int",
+          "min": 0,
+          "default": 0
+        },
+        {
+          "name": "supplierId",
+          "type": "ref",
+          "ref": "supplier"
+        },
+        {
+          "name": "quantity",
+          "type": "int",
+          "readOnly": true,
+          "default": 0
+        }
+      ]
+    }
+  ],
+  "ledgers": [
+    {
+      "name": "movement",
+      "plural": "movements",
+      "label": "Stock movement",
+      "entity": "item",
+      "counter": "quantity",
+      "fields": [
+        {
+          "name": "reason",
+          "type": "string"
+        }
+      ],
+      "actions": [
+        {
+          "path": "stock-in",
+          "mode": "add",
+          "label": "Stock received"
+        },
+        {
+          "path": "stock-out",
+          "mode": "subtract",
+          "label": "Stock issued"
+        },
+        {
+          "path": "adjust",
+          "mode": "set",
+          "label": "Stock count adjustment"
+        }
+      ]
+    }
+  ],
+  "reports": [
+    {
+      "path": "low-stock",
+      "label": "Items at or below their reorder level",
+      "kind": "filter",
+      "entity": "item",
+      "field": "quantity",
+      "op": "<=",
+      "compareField": "reorderLevel"
+    },
+    {
+      "path": "stock-value",
+      "label": "Total value of stock on hand",
+      "kind": "sum",
+      "entity": "item",
+      "product": [
+        "quantity",
+        "unitCost"
+      ]
+    }
+  ],
+  "idea": "inventory tracker",
+  "repoName": "inventory-tracker"
+}
