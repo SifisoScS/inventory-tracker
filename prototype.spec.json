@@ -37,6 +37,7 @@
       "fields": [
         {
           "name": "sku",
+          "label": "SKU",
           "type": "string",
           "required": true,
           "unique": true

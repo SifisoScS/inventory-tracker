@@ -20,6 +20,12 @@ npm start          # http://localhost:3000
 
 Requires Node.js 22.13 or later (SQLite is built in: `node:sqlite`).
 
+## Use it in the browser
+
+After `npm start`, open **http://localhost:3000**. Every screen is generated from the spec: a home page with counts
+and report headlines, a list (with search), add / edit / delete forms for each kind of record, the stock actions with
+their history, and the reports. Plain HTML, CSS and JavaScript in [`public/`](public): no framework, no build step.
+
 ## Test it
 
 ```bash

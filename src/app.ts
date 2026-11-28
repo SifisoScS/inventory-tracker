@@ -1,3 +1,4 @@
+import * as path from "path";
 import express, { NextFunction, Request, Response } from "express";
 import { DatabaseSync } from "node:sqlite";
 import { HttpError } from "./validate";
@@ -10,6 +11,8 @@ import { reportsRouter } from "./routes/reports";
 export function createApp(db: DatabaseSync) {
   const app = express();
   app.use(express.json());
+  // The user interface (public/): plain HTML, CSS and JavaScript, served beside the API
+  app.use(express.static(path.join(__dirname, "..", "public")));
 
   app.get("/health", (_req, res) => {
     res.json({ status: "ok", service: "inventory-tracker" });
